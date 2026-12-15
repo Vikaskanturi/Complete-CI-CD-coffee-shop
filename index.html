@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Solstice Roasters — Small-batch single-origin specialty coffee, pour-over bar, and interactive brew guide." />
+  <title>Solstice Roasters — Specialty Coffee &amp; Tasting Room</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Solstice Roasters home">
+        <span class="brand-mark" aria-hidden="true">☀</span>
+        <span class="brand-text">
+          <span class="brand-name">Solstice</span>
+          <span class="brand-sub">Roasters</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#origins">Origins</a>
+        <a href="#menu">Menu</a>
+        <a href="#brew-guide">Brew Guide</a>
+        <a href="#visit">Visit</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="bag-btn" id="openBagBtn" type="button" aria-label="Open order bag">
+          <span>Order Bag</span>
+          <span class="bag-count" id="bagCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#origins">Origins</a>
+      <a href="#menu">Menu</a>
+      <a href="#brew-guide">Brew Guide</a>
+      <a href="#visit">Visit</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Small-Batch Roastery • Roasted Daily</p>
+          <h1>Slow mornings, <em>clarity in every cup.</em></h1>
+          <p class="lead">
+            Traceable single-origin coffees roasted in micro-lots to highlight floral aromatics,
+            bright stone fruit, and velvety chocolate sweetness.
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary">Explore the Menu</a>
+            <a href="#brew-guide" class="btn btn-ghost">Dial In Your Brew</a>
+          </div>
+          <dl class="hero-stats">
+            <div>
+              <dt>Roast Cadence</dt>
+              <dd>Mon &amp; Thu</dd>
+            </div>
+            <div>
+              <dt>Direct Farms</dt>
+              <dd>14 Harvests</dd>
+            </div>
+            <div>
+              <dt>Tasting Room</dt>
+              <dd>7am – 5pm</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-media">
+          <figure class="hero-frame">
+            <img src="images/hero-coffee.jpg" alt="Warm ceramic cup of freshly poured espresso latte art on travertine stone beside roasted beans" width="1200" height="675" />
+            <figcaption class="floating-badge">
+              <span class="badge-label">Now Pouring</span>
+              <strong>Ethiopia Worka Sakaro</strong>
+              <span>Bergamot • White Peach • Honey</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Origins Strip -->
+    <section class="section section-alt" id="origins">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Seasonal Harvests</p>
+            <h2>Three origins on bar this week</h2>
+          </div>
+          <p class="section-desc">
+            Every lot is cupped at peak freshness, paired with a tailored roast curve to preserve terroir without bitterness.
+          </p>
+        </div>
+
+        <div class="origins-grid">
+          <article class="origin-card">
+            <div class="origin-top">
+              <span class="origin-tag">Washed • 2,100m</span>
+              <span class="roast-pill">Light Roast</span>
+            </div>
+            <h3>Ethiopia Yirgacheffe</h3>
+            <p class="origin-notes">Jasmine blossom, bergamot zest, ripe nectarine</p>
+            <div class="meter-row">
+              <span>Acidity</span>
+              <div class="meter" aria-label="Acidity 4 out of 5"><span style="width: 82%"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Body</span>
+              <div class="meter" aria-label="Body 3 out of 5"><span style="width: 58%"></span></div>
+            </div>
+          </article>
+
+          <article class="origin-card">
+            <div class="origin-top">
+              <span class="origin-tag">Honey Process • 1,850m</span>
+              <span class="roast-pill">Light-Med</span>
+            </div>
+            <h3>Colombia Huila</h3>
+            <p class="origin-notes">Panela sugar, blood orange, toasted almond</p>
+            <div class="meter-row">
+              <span>Acidity</span>
+              <div class="meter" aria-label="Acidity 3.5 out of 5"><span style="width: 68%"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Body</span>
+              <div class="meter" aria-label="Body 4 out of 5"><span style="width: 76%"></span></div>
+            </div>
+          </article>
+
+          <article class="origin-card">
+            <div class="origin-top">
+              <span class="origin-tag">Natural • 1,650m</span>
+              <span class="roast-pill">Medium</span>
+            </div>
+            <h3>Guatemala Antigua</h3>
+            <p class="origin-notes">Dark cacao, roasted hazelnut, dried fig</p>
+            <div class="meter-row">
+              <span>Acidity</span>
+              <div class="meter" aria-label="Acidity 2.5 out of 5"><span style="width: 48%"></span></div>
+            </div>
+            <div class="meter-row">
+              <span>Body</span>
+              <div class="meter" aria-label="Body 4.5 out of 5"><span style="width: 90%"></span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu -->
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head menu-head">
+          <div>
+            <p class="eyebrow">Cafe Bar &amp; Whole Bean</p>
+            <h2>Order ahead for pickup</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="tab" type="button" data-filter="espresso" role="tab" aria-selected="false">Espresso</button>
+            <button class="tab" type="button" data-filter="filter" role="tab" aria-selected="false">Pour Over &amp; Cold</button>
+            <button class="tab" type="button" data-filter="beans" role="tab" aria-selected="false">Whole Bean</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <!-- Populated cleanly via JS or static cards hydrated by JS; let's keep static markup for SEO/no-JS fallback and bind interactions cleanly -->
+          <article class="menu-card" data-category="espresso" data-id="cortado" data-name="Maple Oat Cortado" data-price="5.25">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Espresso</span>
+                <span class="menu-price">$5.25</span>
+              </div>
+              <h3>Maple Oat Cortado</h3>
+              <p>Double ristretto of Solstice House Blend balanced with velvety steamed oat milk and pure Vermont maple.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="espresso" data-id="espresso-tonic" data-name="Cardamom Espresso Tonic" data-price="6.00">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Espresso</span>
+                <span class="menu-price">$6.00</span>
+              </div>
+              <h3>Cardamom Espresso Tonic</h3>
+              <p>Bright Ethiopian single-origin shot layered over botanical tonic, crushed green cardamom, and orange peel.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="espresso" data-id="flat-white" data-name="Velvet Flat White" data-price="5.00">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Espresso</span>
+                <span class="menu-price">$5.00</span>
+              </div>
+              <h3>Velvet Flat White</h3>
+              <p>18g double espresso pulled at 9 bars with micro-textured organic whole milk. Notes of caramel and cocoa.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="filter" data-id="v60-flight" data-name="V60 Hand Pour — Yirgacheffe" data-price="6.50">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Pour Over &amp; Cold</span>
+                <span class="menu-price">$6.50</span>
+              </div>
+              <h3>V60 Hand Pour — Yirgacheffe</h3>
+              <p>Brewed to order at 93°C in a ceramic V60. Crisp floral aroma with a sweet stone-fruit finish.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="filter" data-id="kyoto-cold" data-name="16-Hour Kyoto Slow Drip" data-price="5.75">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Pour Over &amp; Cold</span>
+                <span class="menu-price">$5.75</span>
+              </div>
+              <h3>16-Hour Kyoto Slow Drip</h3>
+              <p>Ice-water cold extraction yielding syrupy body, black cherry sweetness, and zero harsh acidity.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="beans" data-id="bag-huila" data-name="Colombia Huila (340g)" data-price="19.00">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Whole Bean</span>
+                <span class="menu-price">$19.00</span>
+              </div>
+              <h3>Colombia Huila (340g)</h3>
+              <p>Honey-processed reserve lot. Ideal for morning pour-overs or sweet, syrupy modern espresso.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="beans" data-id="bag-antigua" data-name="Guatemala Antigua (340g)" data-price="18.00">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Whole Bean</span>
+                <span class="menu-price">$18.00</span>
+              </div>
+              <h3>Guatemala Antigua (340g)</h3>
+              <p>Comforting daily driver with roasted hazelnut, dark chocolate, and silky crema.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+
+          <article class="menu-card" data-category="beans" data-id="bag-trio" data-name="Roaster's Tasting Flight (3×150g)" data-price="28.00">
+            <div class="menu-card-body">
+              <div class="menu-card-top">
+                <span class="menu-cat">Whole Bean</span>
+                <span class="menu-price">$28.00</span>
+              </div>
+              <h3>Roaster's Tasting Flight (3×150g)</h3>
+              <p>Side-by-side tasting box featuring Ethiopia, Colombia, and Guatemala roasted within 48 hours.</p>
+            </div>
+            <button class="add-btn" type="button">Add to bag</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft & Interactive Brew Calculator -->
+    <section class="section section-dark" id="brew-guide">
+      <div class="container brew-grid">
+        <div class="brew-visual">
+          <div class="photo-collage">
+            <img class="collage-main" src="images/pour-over.jpg" alt="Gooseneck kettle pouring hot water into a blooming glass V60 pour-over" width="800" height="600" />
+            <img class="collage-inset" src="images/coffee-beans.jpg" alt="Gradient of light, medium, and dark roasted specialty coffee beans" width="600" height="450" />
+          </div>
+        </div>
+
+        <div class="brew-tool">
+          <p class="eyebrow">Home Brew Calculator</p>
+          <h2>Dial in your exact ratio</h2>
+          <p class="brew-intro">
+            Select your brewer, servings, and preferred intensity for calibrated coffee weight, water volume, temperature, and timing.
+          </p>
+
+          <div class="calc-card">
+            <div class="calc-controls">
+              <div class="control-group">
+                <label for="brewMethod">Brew Method</label>
+                <select id="brewMethod">
+                  <option value="v60">V60 Pour Over (1:16)</option>
+                  <option value="chemex">Chemex Carafe (1:16.5)</option>
+                  <option value="aeropress">AeroPress (1:14)</option>
+                  <option value="french">French Press (1:15)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label for="cupCount">Cups <span id="cupLabel">(2 cups · 500 ml)</span></label>
+                <input id="cupCount" type="range" min="1" max="6" step="1" value="2" />
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">Strength</span>
+                <div class="pill-group" role="group" aria-label="Coffee strength">
+                  <button type="button" class="strength-pill" data-strength="light">Bright</button>
+                  <button type="button" class="strength-pill active" data-strength="balanced">Balanced</button>
+                  <button type="button" class="strength-pill" data-strength="rich">Rich</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-output" aria-live="polite">
+              <div class="metric">
+                <span>Coffee Dose</span>
+                <strong id="outCoffee">31 g</strong>
+              </div>
+              <div class="metric">
+                <span>Water Volume</span>
+                <strong id="outWater">500 ml</strong>
+              </div>
+              <div class="metric">
+                <span>Temperature</span>
+                <strong id="outTemp">93 °C</strong>
+              </div>
+              <div class="metric">
+                <span>Target Time</span>
+                <strong id="outTime">3:00</strong>
+              </div>
+            </div>
+
+            <p class="calc-tip" id="outTip">
+              Bloom with 60 ml for 40 seconds, then pour in slow concentric circles until 2:15.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visit & Newsletter -->
+    <section class="section" id="visit">
+      <div class="container visit-grid">
+        <div class="visit-info">
+          <p class="eyebrow">The Tasting Room</p>
+          <h2>Come share a pour</h2>
+          <p>
+            Find us in the Cedar Arts District, where our cast-iron drum roaster runs every Monday and Thursday morning.
+            Grab a stool at the slow bar or pick up fresh beans for the week.
+          </p>
+
+          <dl class="visit-details">
+            <div>
+              <dt>Address</dt>
+              <dd>418 Alder Street, Portland, OR</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>Daily 7:00 AM – 5:00 PM</dd>
+            </div>
+            <div>
+              <dt>Cupping Table</dt>
+              <dd>Fridays at 10:00 AM (Open to all)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="newsletter-card" id="newsletterForm" novalidate>
+          <h3>Join the First Crack dispatch</h3>
+          <p>Monthly harvest drops, brewing notes, and early access to limited micro-lots.</p>
+          <div class="form-row">
+            <label for="emailInput" class="sr-only">Email address</label>
+            <input id="emailInput" type="email" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </div>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Solstice Roasters. Roasted in small batches.</p>
+      <div class="footer-links">
+        <a href="#origins">Origins</a>
+        <a href="#menu">Menu</a>
+        <a href="#brew-guide">Brew Guide</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="bag-drawer" id="bagDrawer" aria-label="Order bag" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your Pickup Bag</h3>
+      <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close order bag">✕</button>
+    </div>
+
+    <div class="drawer-items" id="drawerItems">
+      <p class="empty-bag">Your bag is empty. Add a drink or bag of beans from the menu.</p>
+    </div>
+
+    <div class="drawer-foot">
+      <div class="subtotal-row">
+        <span>Estimated Total</span>
+        <strong id="bagTotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="checkoutBtn" disabled>
+        Place Pickup Order
+      </button>
+      <p class="checkout-note" id="checkoutNote" aria-live="polite"></p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
