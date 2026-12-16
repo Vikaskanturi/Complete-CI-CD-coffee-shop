@@ -7,10 +7,22 @@ ENV NODE_ENV=production \
 
 WORKDIR /app
 
-# Install PM2 globally to supervise the Node.js server inside the container
-RUN npm install -g pm2@5 \
+# Install PM2 globally, upgrade Alpine packages, then remove npm/corepack/yarn
+# from the final runtime image to eliminate package-manager vulnerabilities.
+RUN apk upgrade --no-cache \
+    && npm install -g pm2@5 \
     && mkdir -p /home/node/.pm2 \
-    && chown -R node:node /home/node/.pm2
+    && chown -R node:node /home/node/.pm2 \
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm \
+              /usr/local/lib/node_modules/corepack \
+              /usr/local/bin/npm \
+              /usr/local/bin/npx \
+              /usr/local/bin/corepack \
+              /usr/local/bin/yarn \
+              /usr/local/bin/yarnpkg \
+              /opt/yarn* \
+              /root/.npm
 
 # Copy server, PM2 config, and static website assets
 COPY package.json ecosystem.config.cjs server.js index.html styles.css script.js ./
