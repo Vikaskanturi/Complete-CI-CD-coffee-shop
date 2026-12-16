@@ -1,6 +1,10 @@
 .git
 .gitignore
+.scannerwork
 node_modules
+jenkins/
+argocd/
+sonar-project.properties
 README.md
 *.log
 .DS_Store

@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: solstice-coffee
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/Vikaskanturi/Complete-CI-CD-coffee-shop.git
+    targetRevision: main
+    path: argocd/manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: solstice-coffee
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

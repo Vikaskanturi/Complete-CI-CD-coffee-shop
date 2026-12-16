@@ -1,0 +1,206 @@
+pipeline {
+    agent any
+
+    environment {
+        APP_NAME             = 'solstice-coffee'
+        DOCKERHUB_IMAGE      = 'solstice-coffee'
+        IMAGE_TAG            = "${env.BUILD_NUMBER}-${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'}"
+        ARGOCD_MANIFEST      = 'argocd/manifests/deployment.yaml'
+        ENABLE_ARGOCD_GITOPS = 'false'
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Validate Syntax') {
+            steps {
+                sh '''
+                    if command -v node >/dev/null 2>&1; then
+                        node --check server.js &&
+                        node --check script.js &&
+                        node --check ecosystem.config.cjs
+                    else
+                        tar -cf - server.js script.js ecosystem.config.cjs | docker run --rm -i node:22-alpine sh -c '
+                            mkdir -p /app &&
+                            tar -xf - -C /app &&
+                            cd /app &&
+                            node --check server.js &&
+                            node --check script.js &&
+                            node --check ecosystem.config.cjs
+                        '
+                    fi
+                '''
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv() {
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
+                }
+            }
+        }
+
+        stage('SonarQube Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
+        stage('Trivy Filesystem Scan') {
+            steps {
+                sh '''
+                    if command -v trivy >/dev/null 2>&1; then
+                        trivy fs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed .
+                    else
+                        tar --exclude=.git -cf - . | docker run --rm -i --entrypoint sh \
+                            -v trivy-cache:/root/.cache/ \
+                            aquasec/trivy:latest -c '
+                                mkdir -p /workspace &&
+                                tar -xf - -C /workspace &&
+                                trivy fs --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed /workspace
+                            '
+                    fi
+                '''
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    docker build \
+                        -t "${APP_NAME}:${IMAGE_TAG}" \
+                        -t "${APP_NAME}:latest" \
+                        .
+                '''
+            }
+        }
+
+        stage('Trivy Image Scan') {
+            steps {
+                sh '''
+                    if command -v trivy >/dev/null 2>&1; then
+                        trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "${APP_NAME}:${IMAGE_TAG}"
+                    else
+                        docker run --rm \
+                            -v /var/run/docker.sock:/var/run/docker.sock \
+                            -v trivy-cache:/root/.cache/ \
+                            aquasec/trivy:latest image \
+                            --exit-code 1 \
+                            --severity HIGH,CRITICAL \
+                            --ignore-unfixed \
+                            "${APP_NAME}:${IMAGE_TAG}"
+                    fi
+                '''
+            }
+        }
+
+        stage('Smoke Test') {
+            steps {
+                sh '''
+                    TEST_CONTAINER="${APP_NAME}-test-${BUILD_NUMBER}"
+                    docker rm -f "${TEST_CONTAINER}" >/dev/null 2>&1 || true
+                    docker run -d --name "${TEST_CONTAINER}" "${APP_NAME}:${IMAGE_TAG}"
+
+                    cleanup() {
+                        docker rm -f "${TEST_CONTAINER}" >/dev/null 2>&1 || true
+                    }
+                    trap cleanup EXIT
+
+                    for i in $(seq 1 10); do
+                        if docker exec "${TEST_CONTAINER}" node -e "fetch('http://127.0.0.1:3000/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"; then
+                            echo "Health check passed"
+                            exit 0
+                        fi
+                        sleep 2
+                    done
+
+                    docker logs "${TEST_CONTAINER}"
+                    exit 1
+                '''
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            when {
+                // Runs on merged main branch (and single-branch Pipeline jobs where BRANCH_NAME is null)
+                expression { return !env.BRANCH_NAME || env.BRANCH_NAME == 'main' }
+            }
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                        TARGET_REPO="${DOCKER_USER}/${DOCKERHUB_IMAGE}"
+                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        docker tag "${APP_NAME}:${IMAGE_TAG}" "${TARGET_REPO}:${IMAGE_TAG}"
+                        docker tag "${APP_NAME}:latest" "${TARGET_REPO}:latest"
+                        docker push "${TARGET_REPO}:${IMAGE_TAG}"
+                        docker push "${TARGET_REPO}:latest"
+                        docker rmi -f "${TARGET_REPO}:${IMAGE_TAG}" >/dev/null 2>&1 || true
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Update Argo CD Manifest') {
+            when {
+                allOf {
+                    expression { return env.ENABLE_ARGOCD_GITOPS == 'true' }
+                    expression { return !env.BRANCH_NAME || env.BRANCH_NAME == 'main' }
+                }
+            }
+            steps {
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'dockerhub-creds',
+                        usernameVariable: 'DOCKER_USER',
+                        passwordVariable: 'DOCKER_PASS'
+                    ),
+                    usernamePassword(
+                        credentialsId: 'github-creds',
+                        usernameVariable: 'GIT_USER',
+                        passwordVariable: 'GIT_TOKEN'
+                    )
+                ]) {
+                    sh '''
+                        TARGET_REPO="${DOCKER_USER}/${DOCKERHUB_IMAGE}"
+                        sed -i "s|image: .*/${DOCKERHUB_IMAGE}:.*|image: ${TARGET_REPO}:${IMAGE_TAG}|" "${ARGOCD_MANIFEST}"
+                        if ! git diff --quiet "${ARGOCD_MANIFEST}"; then
+                            git config user.name "jenkins-ci"
+                            git config user.email "jenkins-ci@users.noreply.github.com"
+                            git add "${ARGOCD_MANIFEST}"
+                            git commit -m "chore(argocd): bump image to ${IMAGE_TAG} [skip ci]"
+                            git push "https://${GIT_USER}:${GIT_TOKEN}@github.com/Vikaskanturi/Complete-CI-CD-coffee-shop.git" HEAD:main
+                        fi
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            sh "docker rmi -f ${APP_NAME}:${IMAGE_TAG} >/dev/null 2>&1 || true"
+            sh 'docker image prune -f >/dev/null 2>&1 || true'
+        }
+        success {
+            echo "Pipeline succeeded for ${APP_NAME}:${IMAGE_TAG}"
+        }
+        failure {
+            echo "Pipeline failed on build #${env.BUILD_NUMBER}"
+        }
+    }
+}
