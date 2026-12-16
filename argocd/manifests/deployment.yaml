@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: solstice-coffee
-          image: vikas546/solstice-coffee:15-bbab16d
+          image: vikas546/solstice-coffee:16-66de1c6
           imagePullPolicy: Always
           ports:
             - containerPort: 3000
