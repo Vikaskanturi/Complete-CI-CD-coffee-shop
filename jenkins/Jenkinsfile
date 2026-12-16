@@ -6,7 +6,7 @@ pipeline {
         DOCKERHUB_IMAGE      = 'solstice-coffee'
         IMAGE_TAG            = "${env.BUILD_NUMBER}-${env.GIT_COMMIT ? env.GIT_COMMIT.take(7) : 'local'}"
         ARGOCD_MANIFEST      = 'argocd/manifests/deployment.yaml'
-        ENABLE_ARGOCD_GITOPS = 'false'
+        ENABLE_ARGOCD_GITOPS = 'true'
     }
 
     stages {
